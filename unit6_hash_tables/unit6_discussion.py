@@ -20,6 +20,9 @@ clearly communicates what your program is doing at each step.
 def main():
     print("=== UNIT 6: DICTIONARIES AS HASH TABLES ===")
 
+    print("\n=== INSERT OPERATIONS ===")
+    print("TODO: Create a dictionary and add multiple key-value pairs.")
+
     # ===============================
     # TODO (Student): CREATE A HASH TABLE
     # ===============================
@@ -31,9 +34,17 @@ def main():
     #    behaves like a hash table.
     # 4. Display the contents of the dictionary.
 
+    # A dictionary behaves like a hash table by assigning key-value pairs
+    # and using a hash function to find values based on their keys
+    table = {}
 
-    print("\n=== INSERT OPERATIONS ===")
-    print("TODO: Create a dictionary and add multiple key-value pairs.")
+    table[10] = "Apple"
+    table[20] = "Banana"
+    table[30] = "Carrot"
+    table[40] = "Dates"
+    table[50] = "Eggplant"
+
+    print(f"\nDictionary Contents: {table}")
 
     # ===============================
     # TODO (Student): LOOKUP OPERATIONS
@@ -46,6 +57,11 @@ def main():
 
     print("\n=== LOOKUP OPERATIONS ===")
     print("TODO: Demonstrate successful key lookups.")
+
+    # table.get(key) returns the found value
+    print("(Searched Key :: Found Value)")
+    print(f"> 20 :: {table.get(20)}")
+    print(f"> 30 :: {table.get(30)}")
 
     # ===============================
     # TODO (Student): UPDATE OPERATIONS
@@ -60,6 +76,16 @@ def main():
     print("\n=== UPDATE OPERATIONS ===")
     print("TODO: Demonstrate updating an existing key.")
 
+    # Assigning an existing key with a new value overwrites it
+    print(f"\nDictionary Before: {table}\n")
+
+    table[20] = "Blueberry"
+    table[30] = "Cherry"
+    print('> table[20] = "Blueberry"')
+    print('> table[30] = "Cherry"')
+
+    print(f"\nDictionary After: {table}")
+
     # ===============================
     # TODO (Student): DELETE OPERATIONS
     # ===============================
@@ -71,6 +97,15 @@ def main():
 
     print("\n=== DELETE OPERATIONS ===")
     print("TODO: Demonstrate deleting a key-value pair.")
+
+    print(f"\nDictionary Before: {table}\n")
+
+    # .pop removes the key-value pair and returns the removed value
+    # if key is not found it returns None
+    print("> table.pop(40, None)")
+    print(f"> Value Removed: {table.pop(40, None)}")
+
+    print(f"\nDictionary After: {table}")
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -89,7 +124,17 @@ def main():
     print("\n=== EDGE CASES ===")
     print("TODO: Demonstrate and explain edge cases.")
 
+    print(f"\nDictionary Contents: {table}\n")
 
+    # .get finds that key 40 doesn't exist and returns None
+    print("= Lookup a missing key =")
+    print("(Searched Key :: Found Value)")
+    print(f"> 40 :: {table.get(40)}")
+
+    # .pop finds that key 40 doesn't exist and returns None
+    print("\n= Delete a missing key =")
+    print("> table.pop(40, None)")
+    print(f"> Value Removed: {table.pop(40, None)}")
 
 if __name__ == "__main__":
     main()
