@@ -136,5 +136,28 @@ def main():
     print("> table.pop(40, None)")
     print(f"> Value Removed: {table.pop(40, None)}")
 
+    # ===============================
+    # TODO (Student): REAL WORLD SCENARIO
+    # ===============================
+
+    print("\n=== REAL WORLD SCENARIO ===\n")
+
+    print("= Grocery Catalogue =")
+
+    juice_aisle = {
+        1: "Apple Juice",
+        2: "Banana Juice",
+        3: "Carrot Juice",
+        4: "Grapefruit Juice"
+    }
+
+    print(f"Juice Aisle Items: {juice_aisle}")
+    print("\n> The store is no longer stocking grapefruit juice, but is now adding Mixed Berry Juice")
+
+    juice_aisle[4] = "Mixed Berry Juice"
+
+    print('> juice_aisle[4] = "Mixed Berry Juice"')
+    print(f"\nUpdated Juice Aisle Items: {juice_aisle}")
+
 if __name__ == "__main__":
     main()
