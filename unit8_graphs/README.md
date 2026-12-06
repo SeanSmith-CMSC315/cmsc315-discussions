@@ -31,3 +31,11 @@ Your reflection should be approximately 150–200 words and address the followin
 2. What challenges did you encounter, and how did you overcome them?
 3. Compare BFS and DFS conceptually and describe real-world applications and use cases.
 
+---------------------------
+# Reflection
+
+I learned how to represent graphs using dictionaries and how to traverse them using BFS.
+
+The hardest part of this assignment was understanding how the code traversed the graph. I understood the concept of BFS but at first I struggled to understand how the queue should be used. It made it easier to draw a graph and manually walk through each iteration to visualize how it was keeping track of the queue, visited set, and traversal order.
+
+BFS processes nodes level by level while DFS goes through an entire branch before backtracking to go through the other branches. BFS could be useful for finding routes with the fewest connections between people in a social network. DFS could be useful for looking through folders on a computer

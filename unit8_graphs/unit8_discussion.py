@@ -33,7 +33,41 @@ def bfs(graph, start):
     - How BFS differs from depth-first traversal.
     """
 
-    pass
+    # BFS processes nodes level by level
+    # DFS processes through an entire branch first, then backtracks to go through unvisited branches
+
+    # Errorhandling
+    if start not in graph:
+        return []
+
+    queue = deque([start])      # A queue is used to maintain FIFO
+    visited = {start}           # A set here is more efficient than lists in checking existence of items in it
+    order = []                  # Used a list to maintain the appended order
+
+    while queue:
+        # Remove the first item in the queue
+        # Append it to order[], in the order it was popped
+        node = queue.popleft()
+        order.append(node)
+
+        # Neighbors are added to the queue to so they can be queued for later processing,
+        # eventually processing all connected nodes
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return order
+
+
+# Custom function to display graphs legibly
+def display(graph):
+    print("\n== GRAPH ==")
+
+    for node, connection in graph.items():
+        print(f"{node}: {connection}")
+
+    print("===========")
 
 
 def main():
@@ -53,6 +87,19 @@ def main():
     print("\n=== GRAPH STRUCTURE ===")
     print("TODO: Create and display a graph.")
 
+    # These nodes could represent train stations
+    # The edges would be the railroads that connect them
+    graph = {
+        "A": ["D", "E"],
+        "B": ["C"],
+        "C": ["B", "D", "F"],
+        "D": ["A", "C"],
+        "E": ["A"],
+        "F": ["C"]
+    }
+
+    display(graph)
+
     # ===============================
     # TODO (Student): BFS TRAVERSAL
     # ===============================
@@ -67,6 +114,24 @@ def main():
 
     print("\n=== BFS TRAVERSAL ===")
     print("TODO: Perform and explain BFS traversal.")
+
+    # BFS reads the graph dictionary, adding connecting nodes to the queue to be processed later
+    # Since it's a queue, nodes are processed in FIFO order
+    # A set stores visited nodes so they aren't re-processed
+    order = bfs(graph, "A")
+    print(f'\n> order = bfs(graph, "A")'
+          f"\nTraversal Order: {order}")
+
+    graph["G"] = ["D"]
+    graph["D"].append("G")
+
+    print('\n> graph["G"] = ["D"]'
+          '\n> graph["D"].append("G")')
+
+    display(graph)
+
+    order = bfs(graph, "A")
+    print(f"New Traversal Order: {order}")
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -86,6 +151,45 @@ def main():
     print("\n=== EDGE CASE TESTS ===")
     print("TODO: Demonstrate and explain edge cases.")
 
+    # Nothing different happens here. Just starts from a different node
+    print("\n== Start from a different node ==")
+    order = bfs(graph, "B")
+
+    print('> order = bfs(graph, "B")'
+          f"\nTraversal Order: {order}")
+
+    # Since the graph is empty, an empty list is returned by the errorhandling
+    print("\n== Empty Graph ==")
+    empty_graph = {}
+    display(empty_graph)
+
+    order = bfs(empty_graph, "A")
+    print('> order = bfs(empty_graph, "A")'
+          f'\nTraversal Order: {order}')
+
+    # ===============================
+    # TODO (Student): REAL WORLD SCENARIO
+    # ===============================
+    print("\n=== REAL WORLD SCENARIO ===")
+    print("\nEach node represents a coworker"
+          "\nEach edge means that the coworker has the other coworker's phone number")
+
+    phone_list = {
+        "Crystal": ["Richard", "Tammy"],
+        "Davis": ["Sean", "Tom"],
+        "Richard": ["Sean", "Tom"],
+        "Sean": ["Davis", "Richard", "Tammy"],
+        "Tammy": ["Crystal", "Sean", "Toby"],
+        "Toby": ["Tammy"],
+        "Tom": ["Davis", "Richard"]
+    }
+
+    display(phone_list)
+
+    order = bfs(phone_list, "Sean")
+
+    print('> order = bfs(phone_list, "Sean")'
+          f"\nTraversal Order: {order}")
 
 
 if __name__ == "__main__":
